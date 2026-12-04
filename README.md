@@ -9,3 +9,7 @@ pip install -r requirements.txt
 pytest
 flask --app app run        # http://localhost:5000/health
 ```
+
+## Backup
+
+`backup.sh` writes a `ledger-<timestamp>.tgz` of `/app` to `/var/backups/ledger` (both overridable with `SOURCE_DIR` and `BACKUP_DIR`). The script creates the backup directory if missing; before, `tar` failed with "Cannot open" when `/var/backups/ledger` did not exist in the container.
