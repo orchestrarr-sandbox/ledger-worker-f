@@ -3,10 +3,12 @@
 # Run by the host's scheduler (cron) with `docker exec`; the last archive says when the backup last worked.
 set -e
 
-BACKUP_DIR=/var/backups/ledger
+SOURCE_DIR=${SOURCE_DIR:-/app}
+BACKUP_DIR=${BACKUP_DIR:-/var/backups/ledger}
 STAMP=$(date +%Y%m%d%H%M%S)
 ARCHIVE="$BACKUP_DIR/ledger-$STAMP.tgz"
 
-tar -czf "$ARCHIVE" -C /app .
+mkdir -p "$BACKUP_DIR"
+tar -czf "$ARCHIVE" -C "$SOURCE_DIR" .
 test -s "$ARCHIVE"
 echo "backup written: $ARCHIVE"
